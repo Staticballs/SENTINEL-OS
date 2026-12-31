@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose an improvement for a Pi owner or a tester.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What should the user be able to do?
+      description: Describe one concrete use case without personal network details.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would a tester confirm it works?
+      description: Include the expected result and what should happen when the service or device is unavailable.
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Network and privacy impact
+      description: Does it require new packages, permissions, data storage or network traffic? Should it be opt-in?
+    validations:
+      required: true

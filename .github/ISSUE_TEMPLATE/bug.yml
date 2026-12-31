@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible build, setup or desktop failure.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post credentials, addresses, account details, screenshots or raw logs. Report sensitive issues privately using SECURITY.md."
+  - type: input
+    id: revision
+    attributes:
+      label: Kit version or short commit
+      placeholder: "0.3.0 tester"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it fail?
+      options:
+        - Source integrity or fixtures
+        - Debian VM or pi-gen
+        - Image inspection or compression
+        - First boot or setup
+        - Desktop or user service
+        - Local dashboard or CLI
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Pi model or guest OS and architecture only.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include the last successful step. Use fictional devices or labels.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results
+      description: Include only the shortest relevant, redacted error.
+    validations:
+      required: true

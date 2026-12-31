@@ -3,3 +3,4 @@
 *.jpg binary
 *.xz binary
 *.img binary
+sentinel-tester/** -text

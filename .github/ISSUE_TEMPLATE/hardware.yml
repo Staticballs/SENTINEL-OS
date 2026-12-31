@@ -1,0 +1,35 @@
+name: Hardware test
+description: Record a redacted private acceptance result without sharing identifiers.
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use docs/RELEASE.md. Keep digests, IDs, network details, screenshots, raw logs and card images out of this form. Report identity leaks privately."
+  - type: input
+    id: model
+    attributes:
+      label: Board model and tester version
+      placeholder: "Pi 3B+ / 0.3.0 tester"
+    validations:
+      required: true
+  - type: dropdown
+    id: wizard
+    attributes:
+      label: Did setup prompt for a new account on both cards?
+      options: ["Passed on both", "Failed - stop testing", "Not tested yet"]
+    validations:
+      required: true
+  - type: dropdown
+    id: isolation
+    attributes:
+      label: Did local identity and saved settings stay independent?
+      options: ["Passed on both", "Failed - follow SECURITY.md", "Not tested yet"]
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Desktop, dashboard, monitoring and reboot results
+      description: Record pass, fail or not run. Note the first failing step if applicable.
+    validations:
+      required: true
