@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SENTINEL Setup
+Comment=Choose login and network monitoring preferences
+Icon=preferences-system
+Exec=/usr/local/bin/sentinel-home setup
+Terminal=false
+Categories=Settings;System;

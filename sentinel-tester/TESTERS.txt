@@ -1,0 +1,52 @@
+SENTINEL OS 0.3.0  /  Private desktop test  /  ARM64
+Target: Raspberry Pi 3 Model B+. Use a display, keyboard, mouse, appropriate
+power supply and a spare microSD card (32 GB or larger recommended).
+
+1   Check the file
+    Obtain the expected checksum separately from the person who sent the image.
+    Windows PowerShell, in the folder containing the download:
+    Get-FileHash .\sentinel-os-0.3.0-tester-arm64.img.xz -Algorithm SHA256
+    Linux: sha256sum -c SHA256SUMS
+    Stop if it differs. A checksum next to a download detects damage; it does
+    not by itself identify the publisher.
+
+2   Write your own card
+    Raspberry Pi Imager > choose device > OS > Use custom > select the .img.xz.
+    Choose only your spare microSD. Writing ERASES the selected card. Check
+    capacity and drive. Skip OS customisation, including any saved settings,
+    for this test. Let verification complete. Don't use a previously booted copy.
+
+3   Set up locally
+    Attach the screen and keyboard before power-up. Allow time for a reboot.
+    Use Raspberry Pi's first-boot prompts to choose region, your own username
+    and a fresh password. Use your own Wi-Fi if available, or Ethernet (DHCP).
+    No shared password or remote access is provided. If the wizard is missing
+    and a general desktop opens without account setup, stop and report it.
+    Choose the password-required desktop login setting if offered. On the Pi,
+    use sudo raspi-config to change the generic hostname to one unique on your
+    LAN, check localisation and disable desktop auto-login if needed. Reboot
+    after changes. Do not post your password or network settings.
+
+4   Personalise SENTINEL
+    On your desktop look for SENTINEL Setup. If it doesn't appear, run
+    sentinel-home setup
+    in the desktop terminal (not sudo). Choose full-screen login and any
+    optional checks. Internet/DNS and local Pi-hole checks begin OFF.
+    Save and open Home. Esc returns to the desktop. In Network, add only your
+    own devices if desired. Lab map may show live local network information.
+    Manual DNS diagnostics can make real queries. Dashboard: on this Pi only,
+    open http://127.0.0.1:8787/ in a local browser if installed.
+    Pi-hole and Unbound are NOT installed. Do not change router DNS or DHCP
+    to test this build. Do not expose any service to the internet.
+
+5   Check and report
+    Run each separately in Terminal:
+    sentinelctl status
+    sentinel-home status
+    curl -fsS http://127.0.0.1:8787/healthz
+    Reboot and check account, preferences, optional full screen and empty
+    device list (unless you added something). Report Pi model, release,
+    pass/fail and redacted error text. Never share passwords, machine IDs,
+    tokens, addresses, logs, unredacted screenshots or your card image.
+    Your card is personal after first boot. Keep the original download
+    separate. If setup fails, reflash the spare, not your working system.

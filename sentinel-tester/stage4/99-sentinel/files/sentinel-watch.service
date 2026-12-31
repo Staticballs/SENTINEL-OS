@@ -1,0 +1,12 @@
+[Unit]
+Description=SENTINEL Home private session monitor
+ConditionUser=!root
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/sentinel-home watch
+UMask=0077
+Restart=on-failure
+RestartSec=12s
+NoNewPrivileges=yes
+TimeoutStopSec=12s
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin

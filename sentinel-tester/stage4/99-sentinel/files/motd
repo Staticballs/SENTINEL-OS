@@ -1,0 +1,4 @@
+SENTINEL OS 0.3.0  |  Tester
+  sentinelctl status        Read local system health
+  sentinel-home status      Check the desktop monitor
+  sentinel-home setup       Preferences (run on the desktop)

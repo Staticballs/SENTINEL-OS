@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="30">
+<title>SENTINEL OS | System</title><link href="/style.css" rel="stylesheet">
+</head><body>
+<header><div class="bar"><div class="brand">
+<svg width="31" height="36" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 2 33 8v11Q33 32 18 40 3 32 3 19V8Z"/><path d="M8 20Q18 7 28 20 18 33 8 20Z"/><circle cx="18" cy="20" r="3" fill="currentColor"/></svg>
+SENTINEL <b>OS</b></div><span class="mode">$mode</span></div></header>
+<main>
+<div class="intro"><div><small>SYSTEM OVERVIEW</small><h1>$hostname</h1><p>$model</p></div>
+<a href="/" title="Refresh measurements">↻ &nbsp;Refresh</a></div>
+<section class="tiles" aria-label="Performance">
+<article><h2>Memory in use</h2><strong>$memory_pct</strong><progress aria-label="Memory in use" max="100" value="$memory_bar"></progress><p>$memory_desc</p></article>
+<article><h2>Root storage</h2><strong>$root_pct</strong><progress aria-label="Root partition in use" max="100" value="$root_bar"></progress><p>$root_desc</p></article>
+<article><h2>System load</h2><strong>$load_1m</strong><p>1 min · $cores logical CPUs</p></article>
+</section>
+<section class="panels">
+<article><h2>Device</h2><dl>
+<div><dt>Uptime</dt><dd>$uptime</dd></div>
+<div><dt>CPU temperature (°C)</dt><dd>$temperature_c</dd></div>
+<div><dt>Architecture</dt><dd>$architecture</dd></div>
+<div><dt>Kernel</dt><dd>$kernel</dd></div>
+</dl></article>
+<article><h2>Terminal</h2><p>Run on the device</p>
+<code>sentinelctl status</code><code>sentinelctl status --json</code>
+<div class="next">Tester edition · Local dashboard<br>Optional DNS services are not preconfigured.</div>
+</article></section>
+<footer><span>v$version &nbsp; / &nbsp; <a href="/api/status">Status JSON</a></span><span>$time · refreshes every 30s</span></footer>
+</main></body></html>

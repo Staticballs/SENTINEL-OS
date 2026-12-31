@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SENTINEL session
+Exec=/usr/local/bin/sentinel-home session
+TryExec=/usr/local/bin/sentinel-home
+Terminal=false
+NoDisplay=true

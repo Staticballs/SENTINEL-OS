@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SENTINEL Home
+Comment=Open local health, alerts and Lab map
+Icon=utilities-system-monitor
+Exec=/usr/local/bin/sentinel-home open
+Terminal=false
+Categories=System;Monitor;
