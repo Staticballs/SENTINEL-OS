@@ -1,0 +1,48 @@
+name: Stage ARM64 tester draft
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: stage-tester-v0.3.0
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'Staticballs/SENTINEL-OS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Fetch the single candidate without mounting it
+        env:
+          DRIVE_ID: ${{ secrets.SENTINEL_DRIVE_ID }}
+        run: |
+          set -euo pipefail
+          [[ $DRIVE_ID =~ ^[a-zA-Z0-9_-]{15,100}$ ]] || {
+            echo 'Set SENTINEL_DRIVE_ID to the individual file ID (not a folder or URL).' >&2
+            exit 1
+          }
+          cd "$RUNNER_TEMP"
+          # No Drive login, folder export, public artifact, cache or image execution.
+          pipx run --spec 'gdown==5.2.0' gdown --quiet --no-cookies \
+            "https://drive.google.com/uc?id=$DRIVE_ID" -O tester.img
+
+      - name: Match the original archive and stage the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ secrets.SENTINEL_XZ_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ $EXPECTED =~ ^[a-f0-9]{64}$ ]] || {
+            echo 'Set SENTINEL_XZ_SHA256 to the original 64-character archive digest.' >&2
+            exit 1
+          }
+          printf '%s  sentinel-os-0.3.0-tester-arm64.img.xz\n' "$EXPECTED" > "$RUNNER_TEMP/SHA256SUMS"
+          bash tools/stage-tester.sh "$RUNNER_TEMP/tester.img" "$RUNNER_TEMP/SHA256SUMS"

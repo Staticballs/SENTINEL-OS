@@ -20,6 +20,62 @@ These are **not** image hashes. GitHub's generated source archives have a differ
 - [ ] In that candidate directory run `sha256sum --strict -c SHA256SUMS`. Check the expected filename is `sentinel-os-0.3.0-tester-arm64.img.xz`. Keep the original compressed image untouched.
 - [ ] Record the candidate digest privately. When receiving files from someone else, compare against a digest received independently as well.
 
+## Stage an unpublished draft
+
+Use only an inspected, unbooted build. Staging uploads files to GitHub, where
+people with repository write access can see the draft. It does **not** authorize
+publication or replace the checks below. Do not put a Drive link, an image or
+a build checksum into a commit, an issue, a PR or a workflow log.
+
+### From the build VM
+
+Use Bash, GNU coreutils, XZ Utils, and the GitHub CLI on Debian. Sign into
+GitHub.com as a maintainer with `gh auth login` if needed. Allow space in
+`TMPDIR` for one copy of the compressed image. From the repository root:
+
+```bash
+candidate=/path/to/the/original/candidate
+bash tools/stage-tester.sh "$candidate/sentinel-os-0.3.0-tester-arm64.img.xz" "$candidate/SHA256SUMS"
+```
+
+If you downloaded only the raw disk file, give it as the first argument
+instead. Use **the same original archive checksum**, not the hash of the raw disk:
+
+```bash
+bash tools/stage-tester.sh "$HOME/Downloads/sentinel-os-0.3.0-tester-arm64.img" "$candidate/SHA256SUMS"
+```
+
+The helper uses the builder's `xz -3 -T2` settings only for raw input. Different
+XZ versions or a different disk can produce a different digest. If it fails, use
+the original `.img.xz`; never generate a substitute checksum to make it pass.
+Files at or above 2 GiB are refused, not split. The helper does not mount, boot
+or modify the input. Only the archive, matching checksum and kit tester guide
+are attached to the draft. If an upload fails, check Releases for an incomplete
+draft before retrying. Existing drafts are not overwritten.
+
+Run `bash tools/test-stage-tester.sh` for offline fixtures with a fake GitHub CLI.
+
+### From an individual Google Drive file
+
+After reviewing and merging the manual workflow, a maintainer can stage a raw
+disk without downloading it to their own computer. This is optional: use the VM
+method if the file is private or the original archive is available.
+
+1. Use only an approved, unbooted raw image that is already downloadable by
+   link. Do **not** open access to a whole folder or share a backup. The
+   maintainer must trust the build checksum independently of Drive.
+2. In Settings → Secrets and variables → Actions, add two repository secrets:
+   `SENTINEL_DRIVE_ID` (only the ID between `/d/` and `/view` in the image's
+   file link) and `SENTINEL_XZ_SHA256` (only the 64 lowercase hex characters
+   from the original candidate's `SHA256SUMS`). Do not use a Google password,
+   GitHub token, folder ID, source hash or a hash of the raw disk.
+3. Under Actions → Stage ARM64 tester draft → Run workflow, select `main`.
+   The hosted runner uses gdown without a Google sign-in. Drive quota or
+   access errors can interrupt the transfer. Check the job result and draft
+   assets; remove the two temporary secrets when finished.
+4. Before any publication, confirm the source revision and complete the hardware
+   and distribution review below. A draft is not a private tester download.
+
 ## Acceptance record
 
 Use **two different spare cards** written independently from the original, unbooted candidate. Writing erases the selected card. Follow [TESTERS.txt](../sentinel-tester/TESTERS.txt) on both; skip saved imaging customizations. Never inspect the second boot by copying the first card.
